@@ -10,6 +10,10 @@
     "npm",
     "custom.regex"
   ],
+  // Ignore Kustomize's GitHub-tag detection; the manifest ref is tracked via the GHCR image tags below.
+  "ignoreDeps": [
+    "openclaw/openclaw"
+  ],
   "minimumReleaseAge": "3 days",
   "prCreation": "immediate",
   "platformAutomerge": false,
@@ -37,9 +41,31 @@
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+- name: GOG_VERSION\\s+value: \"(?<currentValue>[^\\\"]+)\""
       ],
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^runtime\\/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "ref=v(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "ghcr.io/openclaw/openclaw",
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+\\.\\d+)-slim$",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/openclaw/openclaw"
+      ],
+      "versioning": "semver"
+    },
     {
       "description": "Only checked non-major changes may automerge",
       "matchUpdateTypes": [
@@ -76,6 +102,9 @@
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-(?<build>\\d+))?$"
     },
     {
+      "matchManagers": [
+        "kustomize"
+      ],
       "matchPackageNames": [
         "ghcr.io/openclaw/openclaw"
       ],
