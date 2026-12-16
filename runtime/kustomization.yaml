@@ -2,11 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: openclaw
 resources:
-  - github.com/openclaw/openclaw//scripts/k8s/manifests?ref=v2026.12.10&timeout=180s
+  - github.com/openclaw/openclaw//scripts/k8s/manifests?ref=v2026.12.13&timeout=180s
   - gog-pvc.yaml
 images:
   - name: ghcr.io/openclaw/openclaw
-    newTag: 2026.11.5-slim@sha256:9c74476e3e79b5a1595fd5cf904286eaba3471c10c640aaa9a361a89b41d0882
+    newTag: 2026.12.13-slim@sha256:9e97ea5550ee4ebfc5074ab11b137a77fbd685058b84813ea335c8205e4ea141
 patches:
   - path: deployment.patch.yaml
   - path: pvc.patch.yaml
