@@ -137,6 +137,11 @@ spec:
                 secretKeyRef:
                   name: gogcli-secret
                   key: keyring-password
+            - name: TODOIST_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: todoist-api-key
+                  key: key
           resources:
             limits:
               memory: 4Gi
